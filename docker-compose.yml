@@ -1,0 +1,88 @@
+# AUTOSAR Development Stack with Hardware Simulation
+# Run: docker-compose up --build
+
+version: '3.8'
+
+services:
+  # AUTOSAR Classic Development Environment
+  autosar-classic:
+    build: 
+      context: ./autosar-classic
+      dockerfile: Dockerfile
+    container_name: autosar-classic
+    privileged: true
+    volumes:
+      - ./workspace:/workspace
+      - ./config:/config
+      - ./dev-helper.sh:/workspace/dev-helper.sh:ro
+      - /dev:/dev
+    environment:
+      - DISPLAY=${DISPLAY}
+    networks:
+      - autosar-net
+    ports:
+      - "9081:8081"  # Debug server
+    command: ["/usr/local/bin/start-dev.sh"]
+
+  # Hardware Simulator
+  hardware-sim:
+    build:
+      context: ./hardware-sim
+      dockerfile: Dockerfile
+    container_name: hardware-sim
+    privileged: true
+    volumes:
+      - ./workspace:/workspace
+      - /dev:/dev
+    networks:
+      - autosar-net
+    ports:
+      - "9084:8081"  # GPIO control
+      - "9085:8082"  # I2C control
+      - "9086:8083"  # Sensor dashboard
+      - "9087:8084"  # Wireless (WiFi/BT)
+      - "9088:8085"  # Serial & Analog
+      - "9089:8086"  # Power Management
+    command: ["/usr/local/bin/hw-simulator.sh"]
+
+  # CAN Network Simulator
+  can-simulator:
+    build:
+      context: ./can-simulator
+      dockerfile: Dockerfile
+    container_name: can-simulator
+    privileged: true
+    volumes:
+      - ./can-logs:/logs
+      - /dev:/dev
+    networks:
+      - autosar-net
+    ports:
+      - "9082:8080"  # CAN Web Monitor
+    command: ["./setup-vcan.sh"]
+
+  # Development Dashboard
+  dev-dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: autosar-dashboard
+    ports:
+      - "9080:80"
+    volumes:
+      - ./workspace:/usr/share/nginx/html/workspace:ro
+      - ./can-logs:/usr/share/nginx/html/logs:ro
+    networks:
+      - autosar-net
+    depends_on:
+      - autosar-classic
+      - can-simulator
+      - hardware-sim
+
+networks:
+  autosar-net:
+    driver: bridge
+
+volumes:
+  workspace:
+  can-logs:

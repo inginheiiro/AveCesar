@@ -1,0 +1,94 @@
+{
+  "system": {
+    "name": "SimpleECU",
+    "version": "1.0.0",
+    "cpu": "ARM_CORTEX_M4",
+    "memory": {
+      "flash": "512KB",
+      "ram": "64KB"
+    },
+    "compiler": {
+      "x64": "gcc",
+      "arm": "aarch64-none-elf-gcc"
+    }
+  },
+  "communication": {
+    "can": {
+      "interfaces": ["vcan0", "vcan1"],
+      "baudrate": 500000,
+      "messages": [
+        {
+          "id": "0x123",
+          "name": "EngineData",
+          "dlc": 8,
+          "description": "Engine RPM and temperature data",
+          "signals": [
+            {"name": "RPM", "startBit": 0, "length": 16},
+            {"name": "Temperature", "startBit": 16, "length": 8}
+          ]
+        },
+        {
+          "id": "0x124", 
+          "name": "VehicleSpeed",
+          "dlc": 8,
+          "description": "Vehicle speed and odometer",
+          "signals": [
+            {"name": "Speed", "startBit": 0, "length": 8},
+            {"name": "Odometer", "startBit": 8, "length": 24}
+          ]
+        },
+        {
+          "id": "0x7DF",
+          "name": "DiagnosticRequest", 
+          "dlc": 8,
+          "description": "UDS diagnostic request",
+          "signals": [
+            {"name": "Service", "startBit": 0, "length": 8},
+            {"name": "SubFunction", "startBit": 8, "length": 8}
+          ]
+        }
+      ]
+    },
+    "ethernet": {
+      "enabled": false,
+      "ip": "192.168.1.100",
+      "services": []
+    }
+  },
+  "runnables": [
+    {
+      "name": "MainTask",
+      "period_ms": 100,
+      "priority": 10,
+      "description": "Main application task - handles CAN communication"
+    },
+    {
+      "name": "FastTask",
+      "period_ms": 10, 
+      "priority": 20,
+      "description": "High-priority task for time-critical operations"
+    },
+    {
+      "name": "SlowTask",
+      "period_ms": 1000,
+      "priority": 5,
+      "description": "Background task for housekeeping"
+    }
+  ],
+  "diagnostics": {
+    "enabled": true,
+    "protocol": "UDS",
+    "services": [
+      {"id": "0x10", "name": "DiagnosticSessionControl"},
+      {"id": "0x11", "name": "ECUReset"},
+      {"id": "0x22", "name": "ReadDataByIdentifier"},
+      {"id": "0x2E", "name": "WriteDataByIdentifier"}
+    ]
+  },
+  "development": {
+    "debug_enabled": true,
+    "log_level": "INFO",
+    "test_mode": false,
+    "can_simulation": true
+  }
+}

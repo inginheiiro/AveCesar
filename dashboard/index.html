@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOSAR Development Stack</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #718096;
+            font-size: 1.2em;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .card p {
+            color: #718096;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .btn.secondary {
+            background: #48bb78;
+        }
+        
+        .btn.secondary:hover {
+            background: #38a169;
+        }
+        
+        .terminal {
+            background: #1a202c;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .terminal:hover {
+            background: #2d3748;
+        }
+        
+        .terminal pre {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 AUTOSAR Development Stack</h1>
+            <p>Containerized AUTOSAR Classic R4.4 with hardware simulation</p>
+        </div>
+        
+        <div class="grid">
+            <!-- CAN Simulator -->
+            <div class="card">
+                <h2>🔧 CAN Network</h2>
+                <p>Monitor and simulate CAN messages in real-time. Test ECU communication.</p>
+                <a href="http://localhost:9082" target="_blank" class="btn">Open CAN Monitor</a>
+            </div>
+            
+            <!-- GPIO Control -->
+            <div class="card">
+                <h2>🔌 GPIO Control</h2>
+                <p>Control 40 virtual GPIO pins with interrupt and PWM support.</p>
+                <a href="http://localhost:9084" target="_blank" class="btn">Open GPIO Panel</a>
+            </div>
+            
+            <!-- I2C Simulator -->
+            <div class="card">
+                <h2>🔗 I2C Devices</h2>
+                <p>Simulate I2C devices: EEPROM, RTC, temperature and pressure sensors.</p>
+                <a href="http://localhost:9085" target="_blank" class="btn secondary">Open I2C Simulator</a>
+            </div>
+            
+            <!-- Sensor Dashboard -->
+            <div class="card">
+                <h2>🌡️ Sensors</h2>
+                <p>Monitor 13 types of virtual sensors with realistic data simulation.</p>
+                <a href="http://localhost:9086" target="_blank" class="btn">Open Sensors</a>
+            </div>
+            
+            <!-- Wireless Simulator -->
+            <div class="card">
+                <h2>📡 Wireless</h2>
+                <p>Test WiFi and Bluetooth connectivity, pairing, and data transfer.</p>
+                <a href="http://localhost:9087" target="_blank" class="btn">Open Wireless</a>
+            </div>
+            
+            <!-- Serial & Analog -->
+            <div class="card">
+                <h2>⚡ Serial & Analog</h2>
+                <p>SPI, UART, ADC/DAC testing with timing analysis.</p>
+                <a href="http://localhost:9088" target="_blank" class="btn secondary">Open Serial/Analog</a>
+            </div>
+            
+            <!-- Power Management -->
+            <div class="card">
+                <h2>🔋 Power Management</h2>
+                <p>Power sequencing, monitoring, and protection testing.</p>
+                <a href="http://localhost:9089" target="_blank" class="btn">Open Power Mgmt</a>
+            </div>
+            
+            <!-- Workspace Browser -->
+            <div class="card">
+                <h2>📁 Workspace</h2>
+                <p>Browse project files and access the development environment.</p>
+                <a href="http://localhost:9081" target="_blank" class="btn">Browse Files</a>
+                <a href="http://localhost:9081/debug.html" target="_blank" class="btn secondary" style="margin-left: 10px;">Dev Info</a>
+            </div>
+            
+            <!-- Terminal Access -->
+            <div class="card">
+                <h2>💻 Terminal</h2>
+                <p>Access the AUTOSAR development container directly.</p>
+                <div class="terminal" onclick="copyCommand(this)">
+                    <pre>docker exec -it autosar-classic bash</pre>
+                </div>
+                <small style="color: #718096;">Click to copy</small>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function copyCommand(element) {
+            const text = element.textContent.trim();
+            navigator.clipboard.writeText(text).then(() => {
+                element.style.background = '#48bb78';
+                setTimeout(() => element.style.background = '#1a202c', 300);
+            });
+        }
+    </script>
+</body>
+</html>

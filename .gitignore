@@ -1,0 +1,84 @@
+# AUTOSAR Development Stack - .gitignore
+
+# Build artifacts
+workspace/build/
+workspace/examples/*.o
+workspace/examples/*.elf
+workspace/examples/simple_ecu
+workspace/examples/simple_ecu_x64
+workspace/examples/simple_ecu_arm.elf
+workspace/examples/*.disasm
+workspace/examples/arm_linker.ld
+workspace/examples/Makefile.x64
+workspace/examples/Makefile.arm
+
+# Logs
+can-logs/
+workspace/logs/
+*.log
+
+# Docker volumes
+.docker-volumes/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# System files
+*.pid
+*.lock
+
+# Custom configuration (keep template)
+config/autosar_config_local.json
+
+# Docker build cache
+.docker-cache/
+
+# Development artifacts
+*.orig
+*.rej
+*.patch
+
+# Documentation build
+docs/_build/
+docs/html/
+docs/latex/
+
+# Test results
+test-results/
+coverage/
+
+# Local environment
+.env
+.env.local
+
+# Archive files
+*.tar.gz
+*.zip
+*.7z
