@@ -116,7 +116,7 @@ echo "🚀 Starting AUTOSAR Development Stack..."
 echo ""
 
 # Build and start services
-$COMPOSE_CMD up --build -d
+$COMPOSE_CMD -f docker-compose.yml up --build -d
 
 echo ""
 echo "⏳ Waiting for services to start..."
